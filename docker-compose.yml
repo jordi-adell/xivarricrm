@@ -30,6 +30,7 @@ services:
       SUITECRM_ADMIN_PASSWORD: ${SUITECRM_ADMIN_PASSWORD}
       SITE_URL: ${SITE_URL}
       DEMO_DATA: ${DEMO_DATA}
+      SUITECRM_UPGRADE: ${SUITECRM_UPGRADE:-no}
     volumes:
       - app_data:/apps
 
