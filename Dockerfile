@@ -102,6 +102,11 @@ RUN sed -ri -e 's!/var/www/html!/apps/public!g' \
         > /etc/apache2/conf-available/suitecrm.conf \
     && a2enconf suitecrm
 
+# Esplai Xivarri SuiteCRM customisations (scheduled task GenerarQuotesEsplai, see custom/).
+# Staged here and copied into /apps/custom by entrypoint.sh on every start, so they reach
+# existing installs (the app_data volume is only seeded from the image on first mount).
+COPY --chown=www-data:www-data custom/ /opt/esplai-custom/
+
 WORKDIR /apps
 
 ARG VERSION
