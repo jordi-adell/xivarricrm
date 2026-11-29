@@ -101,6 +101,12 @@ else
     fi
 fi
 
+# Sync Esplai Xivarri custom extensions from the image into the app volume (idempotent).
+if [ -d /opt/esplai-custom ]; then
+    mkdir -p /apps/custom
+    cp -a /opt/esplai-custom/. /apps/custom/
+fi
+
 chown -R www-data:www-data /apps
 
 exec "$@"
